@@ -1,0 +1,117 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta
+      name="viewport"
+      content="width=device-width, initial-scale=1, viewport-fit=cover"
+    />
+    <meta name="theme-color" content="#173e35" />
+    <title>Wander · World walks</title>
+    <link href="leaflet.css" rel="stylesheet" />
+    <link href="style.css" rel="stylesheet" />
+    <script defer src="wander.js"></script>
+  </head>
+  <body>
+    <canvas
+      id="scene"
+      aria-label="First person landscape. Drag to look around, tap the ground to walk."
+    ></canvas>
+    <header>
+      <button id="explore" class="panel" aria-label="Explore the world">
+        <i data-i="Globe2"></i><b>Wander</b><span id="place">Paris, France</span
+        ><i data-i="ChevronDown"></i>
+      </button>
+      <div id="compass">
+        <canvas id="ticks" width="480" height="88"></canvas>
+      </div>
+      <div class="tools">
+        <button id="full" title="Fullscreen"><i data-i="Maximize"></i></button
+        ><button id="prefs" title="Settings">
+          <i data-i="SlidersHorizontal"></i>
+        </button>
+      </div>
+    </header>
+    <section id="settings" class="panel" hidden>
+      <h2>View settings</h2>
+      <label>Field of view <output id="degrees">72°</output></label>
+      <input type="range" min="48" max="100" value="72" id="fov" />
+      <label
+        >Resolution<select id="res">
+          <option value=".7">Battery saver</option>
+          <option value="1.25" selected>Standard</option>
+          <option value="2">High</option>
+        </select></label
+      >
+      <label>Walking motion<input id="motion" type="checkbox" checked /></label>
+      <p>
+        Drag to look around. Tap the ground to walk, or open the map to plan a
+        route. Press space to pause.
+      </p>
+      <button id="reset" class="secondary">Reset view</button>
+    </section>
+    <button id="mini" class="panel" aria-label="Open walking map">
+      <canvas width="420" height="420" id="preview"></canvas
+      ><span><i data-i="Expand"></i></span>
+    </button>
+    <footer>
+      <div id="tip">Drag to look around · Tap the ground to walk</div>
+      <div id="dock" class="panel">
+        <button id="planner" title="Plan a route">
+          <i data-i="MapIcon"></i><span>Map</span>
+        </button>
+        <button id="play" class="primary">
+          <i data-i="Footprints"></i><span>Start walk</span>
+        </button>
+        <button id="pace" title="Change walking speed">1×</button>
+      </div>
+      <div id="progress" hidden><div id="fill"></div></div>
+    </footer>
+    <button id="center" title="Face route"><i data-i="LocateFixed"></i></button>
+    <div id="credit">
+      <a href="https://openfreemap.org" target="_blank">OpenFreeMap</a> ·
+      <a href="https://openmaptiles.org" target="_blank">OpenMapTiles</a> ·
+      <a href="https://openstreetmap.org/copyright" target="_blank"
+        >© OpenStreetMap</a
+      >
+      ·
+      <a href="https://www.mapzen.com/rights/" target="_blank"
+        >Mapzen &amp; others</a
+      >
+    </div>
+    <div id="notice" role="status" hidden></div>
+    <section id="loading">
+      <i data-i="Globe2"></i><b>Wander</b>
+      <p id="loadText">Building the landscape…</p>
+      <button hidden class="primary" id="retry">Retry</button
+      ><button hidden id="another">Choose another place</button>
+    </section>
+    <dialog id="sheet">
+      <div class="sheethead">
+        <div class="switch">
+          <button id="worldTab"><i data-i="Globe2"></i>Explore</button
+          ><button id="walkTab"><i data-i="Route"></i>Plan walk</button>
+        </div>
+        <button id="close" title="Close map"><i data-i="X"></i></button>
+      </div>
+      <div id="searchWrap">
+        <form id="search">
+          <i data-i="Search"></i
+          ><input
+            aria-label="Find a place"
+            type="search"
+            placeholder="City, landmark, or latitude, longitude"
+            autocomplete="off"
+          /><button title="Search"><i data-i="ArrowRight"></i></button>
+        </form>
+        <div id="results" hidden></div>
+      </div>
+      <div id="map"></div>
+      <div id="info">
+        <div><strong id="selected"></strong><small id="detail"></small></div>
+        <button id="go" class="primary">Go here</button>
+      </div>
+      <div id="credits"></div>
+    </dialog>
+  </body>
+</html>

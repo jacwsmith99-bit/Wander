@@ -1,0 +1,26 @@
+{
+  "private": true,
+  "name": "wander",
+  "type": "module",
+  "scripts": {
+    "check": "tsc --noEmit",
+    "build": "npm run check && esbuild src/app.ts --bundle --minify --legal-comments=linked --target=es2020 --outfile=wander.js",
+    "serve": "python3 -m http.server 8000",
+    "test": "node --experimental-strip-types --test tests/*.mjs"
+  },
+  "dependencies": {
+    "@mapbox/vector-tile": "2.0.4",
+    "earcut": "3.3.0",
+    "leaflet": "1.9.4",
+    "lucide": "1.96.0",
+    "pbf": "4.0.1",
+    "three": "0.180.0"
+  },
+  "devDependencies": {
+    "@types/leaflet": "1.9.23",
+    "@types/pbf": "3.0.5",
+    "@types/three": "0.180.0",
+    "esbuild": "0.28.2",
+    "typescript": "5.9.3"
+  }
+}
